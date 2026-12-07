@@ -1,6 +1,5 @@
 name: Feature
 description: A new capability or an improvement to an existing one.
-title: "[Feature] "
 labels: []
 body:
   - type: textarea
