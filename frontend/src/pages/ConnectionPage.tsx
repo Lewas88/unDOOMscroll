@@ -39,7 +39,7 @@ export function ConnectionPage() {
     <section className="narrow">
       <h1>NextDNS connection</h1>
       <p className="muted">
-        Unscroll blocks apps through your <a href="https://nextdns.io">NextDNS</a> profile. Your API key is checked with
+        unDOOMscroll blocks apps through your <a href="https://nextdns.io">NextDNS</a> profile. Your API key is checked with
         NextDNS, stored encrypted and never shown again.
       </p>
 

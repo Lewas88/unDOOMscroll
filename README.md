@@ -1,6 +1,6 @@
-# 🛡️ Unscroll
+# 🛡️ unDOOMscroll
 
-[![CI](https://github.com/Lewas88/unscroll/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Lewas88/unscroll/actions/workflows/ci.yml)
+[![CI](https://github.com/Lewas88/unDOOMscroll/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Lewas88/unDOOMscroll/actions/workflows/ci.yml)
 
 Take back your focus: block distracting apps and websites on a schedule, during focus sessions, or after a few minutes of use, at the DNS level with [NextDNS](https://nextdns.io).
 
@@ -59,7 +59,7 @@ Run the checks that CI runs with `./mvnw verify` in `backend/` and `npm run lint
 
 ## 💡 Why
 
-I first built a tiny page that toggled TikTok on my NextDNS profile, with the API key right in the frontend. Unscroll is that idea done properly: a backend that keeps your key encrypted, schedules and usage limits that apply themselves, and tests for all of it.
+I first built a tiny page that toggled TikTok on my NextDNS profile, with the API key right in the frontend. unDOOMscroll is that idea done properly: a backend that keeps your key encrypted, schedules and usage limits that apply themselves, and tests for all of it.
 
 ## 📄 License
 

@@ -3,7 +3,7 @@ export interface Session {
   expiresAt: string
 }
 
-const STORAGE_KEY = 'unscroll.session'
+const STORAGE_KEY = 'undoomscroll.session'
 const listeners = new Set<() => void>()
 
 function read(): Session | null {

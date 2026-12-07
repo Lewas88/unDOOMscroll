@@ -10,8 +10,8 @@ RUN ./mvnw -B -q package -DskipTests -Dspotless.check.skip=true
 # Runtime stage: a small JRE image running as a non-root user.
 FROM eclipse-temurin:25-jre
 WORKDIR /app
-RUN useradd --system --uid 1001 unscroll
+RUN useradd --system --uid 1001 undoomscroll
 COPY --from=build /app/target/*.jar app.jar
-USER unscroll
+USER undoomscroll
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]

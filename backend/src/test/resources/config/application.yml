@@ -1,4 +1,4 @@
-unscroll:
+undoomscroll:
   jwt:
     # Test-only key. Never use it outside tests.
     secret: dGVzdC1vbmx5LWtleS1mb3ItdW5zY3JvbGwtand0LXRva2Vucw==
