@@ -15,6 +15,10 @@ spring:
 server:
   port: ${PORT:8080}
 
+unscroll:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
 management:
   endpoints:
     web:
