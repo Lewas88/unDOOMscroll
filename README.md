@@ -33,6 +33,7 @@ Take back your focus: block distracting apps and websites on a schedule, during 
 
 ```bash
 cp .env.example .env
+# Set JWT_SECRET in .env, for example with: openssl rand -base64 32
 docker compose up --build
 ```
 
@@ -49,6 +50,7 @@ All ports and credentials are set in `.env`.
 Start only the database with `docker compose up db`, then:
 
 ```bash
+export JWT_SECRET=$(openssl rand -base64 32)
 cd backend && ./mvnw spring-boot:run   # Java 25
 cd frontend && npm ci && npm run dev    # Node 24
 ```
