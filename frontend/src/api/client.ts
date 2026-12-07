@@ -23,7 +23,7 @@ export class ApiError extends Error {
 }
 
 /**
- * Calls the Unscroll API and parses the JSON response. Sends the session token when there is one, and clears the
+ * Calls the unDOOMscroll API and parses the JSON response. Sends the session token when there is one, and clears the
  * session when the API answers 401, so the app sends the user back to the login page.
  */
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {

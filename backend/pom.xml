@@ -8,11 +8,11 @@
 		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>app.unscroll</groupId>
-	<artifactId>unscroll-backend</artifactId>
+	<groupId>app.undoomscroll</groupId>
+	<artifactId>undoomscroll-backend</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>unscroll</name>
-	<description>Unscroll backend</description>
+	<name>undoomscroll</name>
+	<description>unDOOMscroll backend</description>
 	<url/>
 	<licenses>
 		<license/>

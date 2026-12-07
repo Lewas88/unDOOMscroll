@@ -24,7 +24,7 @@ export function LoginPage() {
         onSubmit={(credentials) => login.mutate(credentials)}
       />
       <p>
-        New to Unscroll? <Link to="/register">Create an account</Link>
+        New to unDOOMscroll? <Link to="/register">Create an account</Link>
       </p>
     </section>
   )

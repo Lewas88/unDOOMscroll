@@ -9,7 +9,7 @@ export function Layout() {
     <div className="layout">
       <header className="layout__header">
         <Link to="/" className="layout__brand">
-          🛡️ Unscroll
+          🛡️ unDOOMscroll
         </Link>
         {session && (
           <nav className="layout__nav">
