@@ -34,6 +34,7 @@ describe('authentication', () => {
     const fetchMock = mockApi({
       'POST /api/auth/login': () => json({ token: 'abc', expiresAt: inOneHour() }),
       'GET /api/me': () => json({ id: '1', email: 'ana@example.com' }),
+      'GET /api/nextdns/connection': () => json({}, 404),
     })
     const user = userEvent.setup()
     renderRoute('/login')
@@ -90,6 +91,7 @@ describe('authentication', () => {
     mockApi({
       'POST /api/auth/register': () => json({ token: 'new', expiresAt: inOneHour() }, 201),
       'GET /api/me': () => json({ id: '2', email: 'new@example.com' }),
+      'GET /api/nextdns/connection': () => json({}, 404),
     })
     const user = userEvent.setup()
     renderRoute('/register')
@@ -103,7 +105,7 @@ describe('authentication', () => {
 
   it('goes back to the login page when the API rejects the token', async () => {
     setSession({ token: 'revoked', expiresAt: inOneHour() })
-    mockApi({ 'GET /api/me': () => json({}, 401) })
+    mockApi({ 'GET /api/me': () => json({}, 401), 'GET /api/nextdns/connection': () => json({}, 401) })
 
     renderRoute('/')
 
@@ -113,7 +115,10 @@ describe('authentication', () => {
 
   it('logs out', async () => {
     setSession({ token: 'abc', expiresAt: inOneHour() })
-    mockApi({ 'GET /api/me': () => json({ id: '1', email: 'ana@example.com' }) })
+    mockApi({
+      'GET /api/me': () => json({ id: '1', email: 'ana@example.com' }),
+      'GET /api/nextdns/connection': () => json({}, 404),
+    })
     const user = userEvent.setup()
     renderRoute('/')
 
