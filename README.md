@@ -1,5 +1,6 @@
 # 🛡️ Unscroll
-n[![CI](https://github.com/Lewas88/unscroll/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Lewas88/unscroll/actions/workflows/ci.yml)
+
+[![CI](https://github.com/Lewas88/unscroll/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Lewas88/unscroll/actions/workflows/ci.yml)
 
 Take back your focus: block distracting apps and websites on a schedule, during focus sessions, or after a few minutes of use, at the DNS level with [NextDNS](https://nextdns.io).
 
