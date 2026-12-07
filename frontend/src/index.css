@@ -125,3 +125,46 @@ a {
   color: var(--muted);
   border: 1px solid var(--border);
 }
+
+.layout__nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.layout__nav a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.layout__nav a.active {
+  text-decoration: underline;
+}
+
+.narrow {
+  max-width: 520px;
+}
+
+.muted,
+.form__hint {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.card {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.button--danger {
+  background: #dc2626;
+}

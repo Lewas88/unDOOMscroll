@@ -2,6 +2,7 @@ package app.unscroll.common;
 
 import app.unscroll.auth.AuthService.EmailAlreadyUsedException;
 import app.unscroll.auth.AuthService.InvalidCredentialsException;
+import app.unscroll.blocking.DnsBlockerException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
@@ -36,5 +37,33 @@ public class ApiExceptionHandler {
     @ExceptionHandler(InvalidCredentialsException.class)
     ProblemDetail invalidCredentials(InvalidCredentialsException exception) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, exception.getMessage());
+    }
+
+    @ExceptionHandler(DnsBlockerException.InvalidCredentials.class)
+    ProblemDetail dnsInvalidCredentials() {
+        return fieldProblem("apiKey", "NextDNS rejected this API key");
+    }
+
+    @ExceptionHandler(DnsBlockerException.ProfileNotFound.class)
+    ProblemDetail dnsProfileNotFound() {
+        return fieldProblem("profileId", "NextDNS has no profile with this ID for this API key");
+    }
+
+    @ExceptionHandler(DnsBlockerException.RateLimited.class)
+    ProblemDetail dnsRateLimited() {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.TOO_MANY_REQUESTS, "NextDNS is receiving too many requests. Try again in a minute.");
+    }
+
+    @ExceptionHandler(DnsBlockerException.class)
+    ProblemDetail dnsUnavailable() {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_GATEWAY, "NextDNS could not be reached. Try again in a moment.");
+    }
+
+    private static ProblemDetail fieldProblem(String field, String message) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, message);
+        problem.setProperty("errors", Map.of(field, message));
+        return problem;
     }
 }

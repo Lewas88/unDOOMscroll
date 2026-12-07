@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router'
 import { RequireAuth } from './auth/RequireAuth'
 import { Layout } from './components/Layout'
+import { ConnectionPage } from './pages/ConnectionPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -14,7 +15,10 @@ export const routes: RouteObject[] = [
       { path: 'register', element: <RegisterPage /> },
       {
         element: <RequireAuth />,
-        children: [{ index: true, element: <HomePage /> }],
+        children: [
+          { index: true, element: <HomePage /> },
+          { path: 'settings/nextdns', element: <ConnectionPage /> },
+        ],
       },
       { path: '*', element: <NotFoundPage /> },
     ],

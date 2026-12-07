@@ -2,3 +2,5 @@ unscroll:
   jwt:
     # Test-only key. Never use it outside tests.
     secret: dGVzdC1vbmx5LWtleS1mb3ItdW5zY3JvbGwtand0LXRva2Vucw==
+  # Test-only key. Never use it outside tests.
+  encryption-key: dGVzdC1vbmx5LWVuY3J5cHRpb24ta2V5LTMyYnl0ZXM=

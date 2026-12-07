@@ -16,6 +16,7 @@ server:
   port: ${PORT:8080}
 
 unscroll:
+  encryption-key: ${ENCRYPTION_KEY:}
   jwt:
     secret: ${JWT_SECRET:}
     ttl: ${JWT_TTL:1h}
