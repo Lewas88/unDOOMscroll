@@ -1,0 +1,32 @@
+name: Feature
+description: A new capability or an improvement to an existing one.
+labels: []
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What is needed and why. Who benefits and what problem does it solve?
+      placeholder: As a user, I want to ... so that ...
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Observable conditions that must all be true for this to be done. One per line.
+      value: |
+        - [ ] 
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: technical
+    attributes:
+      label: Technical notes
+      description: Design ideas, affected modules, edge cases, links. Optional.
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What this issue deliberately does not cover. Optional.
