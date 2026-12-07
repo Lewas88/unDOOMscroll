@@ -27,6 +27,34 @@ Take back your focus: block distracting apps and websites on a schedule, during 
 | Testing | JUnit 5, Mockito, WireMock, Testcontainers, Vitest, Playwright |
 | Quality and delivery | GitHub Actions, Spotless, JaCoCo, Docker |
 
+## ⚡ Run it locally
+
+**Requirements:** Docker with Docker Compose.
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+| Service | URL |
+| --- | --- |
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:8080 (health: `/actuator/health`) |
+| PostgreSQL | `localhost:5432` |
+
+All ports and credentials are set in `.env`.
+
+### Developing without Docker
+
+Start only the database with `docker compose up db`, then:
+
+```bash
+cd backend && ./mvnw spring-boot:run   # Java 25
+cd frontend && npm ci && npm run dev    # Node 24
+```
+
+Run the checks that CI runs with `./mvnw verify` in `backend/` and `npm run lint && npm run typecheck && npm test` in `frontend/`.
+
 ## 💡 Why
 
 I first built a tiny page that toggled TikTok on my NextDNS profile, with the API key right in the frontend. Unscroll is that idea done properly: a backend that keeps your key encrypted, schedules and usage limits that apply themselves, and tests for all of it.
