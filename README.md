@@ -19,7 +19,7 @@ Take back your focus: block distracting apps and websites on a schedule, during 
 
 | Part | Technology |
 | --- | --- |
-| Backend | Java 21, Spring Boot 3 (Web, Security + JWT, Data JPA, Scheduling), Flyway |
+| Backend | Java 25, Spring Boot 4 (Web, Security + JWT, Data JPA, Scheduling), Flyway |
 | Database | PostgreSQL |
 | Frontend | React, TypeScript, Vite, TanStack Query |
 | Testing | JUnit 5, Mockito, WireMock, Testcontainers, Vitest, Playwright |
