@@ -1,16 +1,13 @@
-import { useHealth } from '../api/health'
+import { useMe } from '../api/auth'
 
 export function HomePage() {
-  const health = useHealth()
+  const me = useMe()
 
   return (
     <section>
       <h1>Take back your focus</h1>
       <p>Block distracting apps on a schedule, in focus sessions or after a few minutes of use.</p>
-      <p className="status" role="status">
-        Backend:{' '}
-        {health.isPending ? 'checking…' : health.isError ? 'unreachable' : health.data.status === 'UP' ? 'online' : 'degraded'}
-      </p>
+      {me.data && <p className="status">Signed in as {me.data.email}</p>}
     </section>
   )
 }
